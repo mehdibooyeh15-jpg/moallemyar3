@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#176b45">
+<title>معلم یار | نسخه ۱.۴</title>
+<style>
+:root{--green:#176b45;--green2:#23875a;--red:#c94c4c;--ink:#20302a;--muted:#6d7b74;--bg:#f4f7f5;--line:#e1e9e4;--card:#ffffffed}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font-family:Tahoma,"Segoe UI",sans-serif;background:var(--bg);min-height:100vh}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(to bottom,#16834a18 0 33.3%,#ffffff45 33.3% 66.6%,#d94c4c18 66.6% 100%);opacity:.28}
+body:after{content:"الله";position:fixed;z-index:-1;pointer-events:none;left:50%;top:48%;transform:translate(-50%,-50%);font-size:min(46vw,300px);font-weight:bold;color:#176b4508}
+header{background:linear-gradient(125deg,#145b3cF2,#23875aE8);color:white;padding:22px 18px 24px;border-radius:0 0 25px 25px;box-shadow:0 8px 24px #164c3020}
+header .top{display:flex;align-items:center;justify-content:space-between;gap:12px}.flag{font-size:30px}h1{font-size:23px;margin:9px 0 5px}header p{font-size:12px;margin:0;color:#e3f3e9}.sub{font-size:10px;opacity:.85;letter-spacing:.7px}
+main{max-width:780px;margin:auto;padding:16px 14px 90px}.section-title{font-size:16px;font-weight:bold;margin:10px 0 12px}
+.panel,.tile{background:var(--card);border:1px solid #e3ebe5;border-radius:16px;padding:14px;box-shadow:0 4px 15px #153e2509;backdrop-filter:blur(5px)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{min-height:108px;text-align:right;color:var(--ink);font:inherit;cursor:pointer}.tile .ico{font-size:24px}.tile b{display:block;margin:7px 0 4px;font-size:14px}.tile small,.muted{color:var(--muted);font-size:11px}
+.stats{display:flex;gap:8px;margin-top:18px}.stat{flex:1;background:#ffffff20;border:1px solid #ffffff2b;border-radius:13px;padding:9px}.stat b{display:block;font-size:20px}.stat span{font-size:10px;color:#e5f4e9}
+button{border:0;border-radius:11px;padding:11px 13px;background:var(--green);color:white;font:inherit;font-size:13px;cursor:pointer}button.secondary{background:#eaf3ed;color:#22583c}button.danger{background:#fbeeee;color:#a33d3d}button.full{width:100%}.back{background:none;color:var(--green);padding:4px 0;margin-bottom:10px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #d8e3dc;border-radius:10px;background:#fff;font:inherit;font-size:13px;margin:5px 0 11px;color:var(--ink)}label{font-size:11px;color:var(--muted);display:block}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1;min-width:0}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.actions>*{flex:1}
+.item{padding:10px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.badge{display:inline-block;background:#e8f4ec;color:#23613f;padding:4px 8px;border-radius:20px;font-size:10px}
+.empty{text-align:center;padding:20px;color:var(--muted);font-size:12px}.hidden{display:none!important}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:5;display:flex;justify-content:space-around;gap:2px;background:#ffffffed;backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:8px 3px calc(8px + env(safe-area-inset-bottom))}
+nav button{background:none;color:#52675a;font-size:10px;padding:4px 6px}nav span{display:block;font-size:18px;margin-bottom:2px}
+.toast{position:fixed;z-index:20;bottom:78px;left:14px;right:14px;background:#214c36;color:white;text-align:center;padding:12px;border-radius:12px;display:none;font-size:12px}
+#lock{position:fixed;inset:0;background:linear-gradient(145deg,#145b3c,#173e2c);z-index:30;display:flex;align-items:center;justify-content:center;padding:20px;color:white}.lockbox{width:100%;max-width:340px;text-align:center}.lockbox input{text-align:center;letter-spacing:7px;font-size:22px}
+.smallnote{font-size:10px;color:var(--muted);line-height:1.8}
+@media(min-width:620px){main{padding:22px}.grid{grid-template-columns:repeat(3,1fr)}}
+</style>
+
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+</head>
+<body>
+<header><div class="top"><div><div class="sub">TEACHER ASSISTANT · VERSION 1.4</div><h1>معلم یار</h1><p id="headerTeacher">مدیریت هوشمند امور آموزشی</p></div><div class="flag">🇮🇷</div></div><div class="stats"><div class="stat"><b id="schoolCount">۰</b><span>مدرسه</span></div><div class="stat"><b id="classCount">۰</b><span>کلاس</span></div><div class="stat"><b id="lessonCount">۰</b><span>جلسه ثبت‌شده</span></div></div></header>
+<main>
+<div id="home">
+ <div class="panel" style="margin-bottom:14px"><div style="font-weight:bold" id="welcome">امروز چه برنامه‌ای دارید؟</div><div class="muted" id="todayLine" style="margin-top:5px"></div><div id="nextClass" style="margin-top:10px;font-size:12px"></div></div>
+ <div id="backupBanner" class="panel hidden" style="margin-bottom:14px;background:#fff7e6;border-color:#f0dcae"></div>
+ <div id="installBox" class="panel hidden" style="margin-bottom:14px"></div>
+ <div class="section-title">دسترسی سریع</div>
+ <div class="grid">
+  <button class="tile" onclick="show('schools')"><div class="ico">🏫</div><b>مدارس و کلاس‌ها</b><small>مدیریت مدرسه و پایه‌ها</small></button>
+  <button class="tile" onclick="show('schedule')"><div class="ico">🗓️</div><b>برنامه هفتگی</b><small>چهار زنگ قابل تنظیم</small></button>
+  <button class="tile" onclick="show('students')"><div class="ico">👥</div><b>فهرست دانش‌آموزان</b><small>فقط تعداد و ردیف، بدون نام</small></button>
+  <button class="tile" onclick="show('attendance')"><div class="ico">✅</div><b>حضور و غیاب</b><small>تعداد حاضر و غایب</small></button>
+  <button class="tile" onclick="show('grades')"><div class="ico">📝</div><b>ثبت نمرات</b><small>چندین نمره در طول ترم</small></button>
+  <button class="tile" onclick="show('tasks')"><div class="ico">📚</div><b>تکالیف</b><small>شرح و تاریخ تحویل</small></button>
+  <button class="tile" onclick="show('lesson')"><div class="ico">📖</div><b>ثبت تدریس</b><small>موضوع و صفحات تدریس‌شده</small></button>
+  <button class="tile" onclick="show('settings')"><div class="ico">⚙️</div><b>تنظیمات دبیر</b><small>مشخصات دبیر</small></button>
+  <button class="tile" onclick="show('backup')"><div class="ico">💾</div><b>پشتیبان‌گیری</b><small>ذخیره و بازیابی اطلاعات</small></button>
+ </div>
+ <p class="smallnote" style="text-align:center;margin-top:20px">طراح: مهدی بویه | دبیر زبان انگلیسی رامهرمز</p>
+</div>
+<section id="view" class="hidden"></section>
+</main>
+<nav><button onclick="show('home')"><span>⌂</span>خانه</button><button onclick="show('schedule')"><span>▦</span>برنامه</button><button onclick="show('attendance')"><span>✓</span>حضور</button><button onclick="show('grades')"><span>✎</span>نمرات</button><button onclick="show('backup')"><span>▣</span>پشتیبان</button></nav>
+<div class="toast" id="toast"></div>
+<script>
+const days=["شنبه","یکشنبه","دوشنبه","سه‌شنبه","چهارشنبه","پنجشنبه","جمعه"], grades=["هفتم","هشتم","نهم","دهم","یازدهم","دوازدهم"];
+const defaults={profile:{teacher:"",subject:"",footer:"طراح: مهدی بویه | دبیر زبان انگلیسی رامهرمز"},schools:[],classes:[],periods:[{start:"08:00",end:"08:45"},{start:"09:00",end:"09:45"},{start:"10:00",end:"10:45"},{start:"11:00",end:"11:45"}],schedule:[],students:[],attendance:[],grades:[],tasks:[],lessons:[]};
+let db;try{db={...defaults,...JSON.parse(localStorage.getItem("teacherDB13")||"{}")};for(const k of Object.keys(defaults))if(db[k]===undefined)db[k]=defaults[k]}catch(e){db=structuredClone(defaults)}
+// ساعت هر روز مستقل است؛ داده‌های نسخه قبلی به‌صورت خودکار برای همه روزها کپی می‌شوند.
+function ensureDayPeriods(){
+ if(!db.periodTimes)db.periodTimes={};
+ days.slice(0,6).forEach(d=>{if(!Array.isArray(db.periodTimes[d])||db.periodTimes[d].length!==4)db.periodTimes[d]=(db.periods||defaults.periods).map(x=>({...x}));});
+}
+ensureDayPeriods();
+function dayPeriods(day){return db.periodTimes?.[day]||db.periods||defaults.periods;}
+
+// ===== لایهٔ ذخیره‌سازی نسخه ۱.۴: localStorage + IndexedDB + نسخه‌های خودکار روزانه =====
+const Store=(()=>{
+ let dbp=null;
+ function open(){
+  if(dbp)return dbp;
+  dbp=new Promise((res,rej)=>{
+   if(!window.indexedDB){rej(new Error("no idb"));return}
+   const r=indexedDB.open("teacherAssistant",1);
+   r.onupgradeneeded=()=>{const d=r.result;d.createObjectStore("kv");d.createObjectStore("snaps")};
+   r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);r.onblocked=()=>rej(new Error("blocked"));
+  });
+  return dbp;
+ }
+ async function tx(store,mode,fn){
+  const d=await open();
+  return new Promise((res,rej)=>{
+   const t=d.transaction(store,mode);const rq=fn(t.objectStore(store));
+   t.oncomplete=()=>res(rq&&rq.result);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error);
+  });
+ }
+ const api={
+  get:k=>tx("kv","readonly",s=>s.get(k)).catch(()=>undefined),
+  set:(k,v)=>tx("kv","readwrite",s=>s.put(v,k)).catch(()=>{}),
+  async write(data){
+   await api.set("db",{savedAt:data._savedAt||Date.now(),json:JSON.stringify(data)});
+   await api.snapshot("day-"+new Date().toLocaleDateString("en-CA"),data);
+  },
+  async snapshot(key,data){
+   const rec={key,savedAt:Date.now(),json:JSON.stringify(data)};
+   await tx("snaps","readwrite",s=>s.put(rec,key)).catch(()=>{});
+   await api.prune();
+  },
+  async prune(){
+   try{
+    const keys=await tx("snaps","readonly",s=>s.getAllKeys());
+    const day=keys.filter(k=>k.startsWith("day-")).sort(),pre=keys.filter(k=>k.startsWith("pre-")).sort();
+    const del=[...day.slice(0,Math.max(0,day.length-14)),...pre.slice(0,Math.max(0,pre.length-5))];
+    if(del.length)await tx("snaps","readwrite",s=>{del.forEach(k=>s.delete(k))});
+   }catch(e){}
+  },
+  async listSnaps(){
+   try{
+    const all=await tx("snaps","readonly",s=>s.getAll());
+    return (all||[]).sort((a,b)=>b.savedAt-a.savedAt);
+   }catch(e){return[]}
+  },
+  getSnap:k=>tx("snaps","readonly",s=>s.get(k)).catch(()=>undefined)
+ };
+ return api;
+})();
+function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function lsSet(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}}
+function save(){
+ db._savedAt=Date.now();
+ lsSet("teacherDB13",JSON.stringify(db));
+ Store.write(db);
+ scheduleAutoFile();
+ refreshHome();
+}
+async function askPersist(){
+ try{
+  if(navigator.storage&&navigator.storage.persist){
+   if(await navigator.storage.persisted())return true;
+   return await navigator.storage.persist();
+  }
+ }catch(e){}
+ return false;
+}
+// اگر localStorage پاک شده یا قدیمی‌تر باشد، از نسخهٔ IndexedDB بازیابی می‌کند
+async function reconcile(){
+ try{
+  const rec=await Store.get("db");
+  const raw=lsGet("teacherDB13");
+  const lsTime=raw?(db._savedAt||0):-1;
+  if(rec&&rec.json){
+   if(!raw||(rec.savedAt||0)>lsTime){
+    const d=JSON.parse(rec.json);
+    db={...defaults,...d};ensureDayPeriods();
+    lsSet("teacherDB13",JSON.stringify(db));
+    show("home");
+    if(!raw)toast("اطلاعات از حافظهٔ پشتیبان مرورگر بازیابی شد.");
+   }
+  }else if(raw){
+   await Store.set("db",{savedAt:db._savedAt||0,json:raw});
+  }
+ }catch(e){console.warn("reconcile failed",e)}
+}
+// ===== پشتیبان بیرونی =====
+function backupBlob(type){return new Blob([JSON.stringify({version:"1.4",created:new Date().toISOString(),data:db},null,2)],{type:type||"application/json"})}
+function backupName(){return "teacher-assistant-backup-"+new Date().toLocaleDateString("en-CA")+".json"}
+function setLastBackup(){lsSet("teacherLastBackup14",String(Date.now()))}
+function lastBackup(){return +(lsGet("teacherLastBackup14")||0)}
+function hasData(){return db.schools.length||db.classes.length||db.attendance.length||db.grades.length||db.tasks.length||db.lessons.length||db.students.length||db.schedule.length}
+async function shareBackup(){
+ for(const type of ["application/json","text/plain"]){
+  const file=new File([backupBlob(type)],backupName(),{type});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){
+   try{await navigator.share({files:[file],title:"پشتیبان معلم یار"});setLastBackup();refreshHome();toast("پشتیبان ارسال شد.");return}
+   catch(e){if(e&&e.name==="AbortError")return}
+  }
+ }
+ exportDB();
+}
+const FileSync={
+ supported:typeof window.showSaveFilePicker==="function",
+ handle:null,timer:null,
+ async init(){if(!this.supported)return;this.handle=(await Store.get("fileHandle"))||null},
+ async perm(ask){
+  if(!this.handle)return false;
+  const o={mode:"readwrite"};
+  try{
+   if(await this.handle.queryPermission(o)==="granted")return true;
+   if(ask&&await this.handle.requestPermission(o)==="granted")return true;
+  }catch(e){}
+  return false;
+ },
+ async write(ask){
+  try{
+   if(!(await this.perm(ask)))return false;
+   const w=await this.handle.createWritable();await w.write(backupBlob());await w.close();
+   setLastBackup();return true;
+  }catch(e){return false}
+ },
+ async choose(){
+  try{
+   this.handle=await window.showSaveFilePicker({suggestedName:"teacher-assistant-autobackup.json",types:[{description:"JSON",accept:{"application/json":[".json"]}}]});
+   await Store.set("fileHandle",this.handle);
+   const ok=await this.write(true);
+   toast(ok?"پشتیبان خودکار فعال شد.":"فایل انتخاب شد ولی نوشتن ممکن نشد.");
+   show("backup");
+  }catch(e){if(!e||e.name!=="AbortError")toast("انتخاب فایل ممکن نشد.")}
+ },
+ async regrant(){const ok=await this.write(true);toast(ok?"دسترسی تأیید شد.":"دسترسی تأیید نشد.");show("backup")}
+};
+function scheduleAutoFile(){
+ if(!FileSync.handle)return;
+ clearTimeout(FileSync.timer);
+ FileSync.timer=setTimeout(()=>FileSync.write(false),1500);
+}
+function whenText(ts){return ts?new Date(ts).toLocaleString("fa-IR"):"هرگز"}
+async function fillBackupStatus(){
+ const el=document.getElementById("storageStatus");if(!el)return;
+ const persisted=navigator.storage&&navigator.storage.persisted?await navigator.storage.persisted().catch(()=>false):false;
+ const snaps=await Store.listSnaps();
+ let fileBlock="";
+ if(FileSync.supported){
+  if(!FileSync.handle)fileBlock=`<div class="item"><b>پشتیبان خودکار روی فایل (کامپیوتر)</b><p class="smallnote">یک بار یک فایل انتخاب کنید؛ از آن به بعد با هر تغییر، اطلاعات خودکار در همان فایل نوشته می‌شود. بهتر است فایل را داخل پوشهٔ Google Drive یا OneDrive بگذارید.</p><button class="full" onclick="FileSync.choose()">انتخاب فایل پشتیبان خودکار</button></div>`;
+  else{
+   const ok=await FileSync.perm(false);
+   fileBlock=`<div class="item"><b>پشتیبان خودکار روی فایل</b><p class="smallnote">${ok?"فعال است؛ با هر تغییر، فایل به‌روز می‌شود.":"فایل انتخاب شده، اما مرورگر برای ادامه دوباره تأیید می‌خواهد."}</p>${ok?"":'<button class="full" onclick="FileSync.regrant()">تأیید دسترسی</button>'}<button class="secondary full" style="margin-top:8px" onclick="FileSync.choose()">تغییر فایل</button></div>`;
+  }
+ }
+ const snapHtml=snaps.length?snaps.map(x=>`<div class="item row"><div>${x.key.startsWith("pre-")?"قبل از بازیابی":"نسخهٔ روزانه"} · ${esc(whenText(x.savedAt))}</div><button class="secondary" style="flex:0 0 auto" onclick="restoreSnap('${esc(x.key)}')">بازگردانی</button></div>`).join(""):'<div class="muted">هنوز نسخه‌ای ثبت نشده است.</div>';
+ el.innerHTML=`<div class="item"><b>وضعیت ذخیره‌سازی</b><div class="smallnote">ذخیرهٔ دوگانه فعال است (حافظهٔ مرورگر + بانک داخلی).<br>محافظت در برابر پاک‌شدن خودکار: ${persisted?"فعال ✅":"فعال نیست ⚠️ (با نصب برنامه روی صفحهٔ اصلی معمولاً فعال می‌شود)"}<br>آخرین پشتیبان بیرونی: ${esc(whenText(lastBackup()))}</div></div>${fileBlock}<div class="item"><b>نسخه‌های خودکار داخلی (۱۴ روز اخیر)</b><p class="smallnote">این نسخه‌ها فقط برای اشتباهات مثل بازیابی اشتباه است؛ جایگزین پشتیبان بیرونی نیستند.</p>${snapHtml}</div>`;
+}
+async function restoreSnap(key){
+ const rec=await Store.getSnap(key);
+ if(!rec||!rec.json)return toast("این نسخه پیدا نشد.");
+ if(!confirm("اطلاعات فعلی با این نسخه جایگزین شود؟ از وضعیت فعلی هم یک نسخه نگهداری می‌شود."))return;
+ await Store.snapshot("pre-"+Date.now(),db);
+ db={...defaults,...JSON.parse(rec.json)};ensureDayPeriods();save();show("home");toast("بازگردانی انجام شد.");
+}
+
+function toast(s){let t=document.getElementById("toast");t.textContent=s;t.style.display="block";setTimeout(()=>t.style.display="none",2200)}
+function latin(s){return String(s??"").replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d))}
+function fa(s){return String(s).replace(/[0-9]/g,d=>"۰۱۲۳۴۵۶۷۸۹"[+d])}
+async function hash(s){let b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+function val(id){return document.getElementById(id)?.value?.trim()||""}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function opts(arr,selected){return arr.map(x=>`<option ${x===selected?"selected":""}>${esc(x)}</option>`).join("")}
+function field(label,id,placeholder="",type="text"){return `<label>${label}</label><input id="${id}" type="${type}" placeholder="${placeholder}">`}
+function selectField(label,id,arr){return `<label>${label}</label><select id="${id}">${opts(arr)}</select>`}
+function dateField(label,id){return field(label,id,"۱۴۰۵/۰۹/۱۲")}
+function back(){return `<button class="back" onclick="show('home')">← بازگشت به خانه</button>`}
+function schoolNames(){return db.schools.map(x=>x.name)}
+function classNames(school){return db.classes.filter(x=>!school||x.school===school).map(x=>x.name)}
+function classSelect(id,school){let a=classNames(school);return selectField("کلاس",id,a.length?a:["ابتدا کلاس تعریف کنید"])}
+function show(page){
+ document.getElementById("home").classList.toggle("hidden",page!=="home");let v=document.getElementById("view");v.classList.toggle("hidden",page==="home");if(page==="home"){refreshHome();return}
+ let h=back();
+ if(page==="schools"){v.innerHTML=h+`<div class="section-title">مدارس و کلاس‌ها</div><div class="panel"><b>افزودن مدرسه</b>${field("نام مدرسه","newSchool","نام مدرسه")}<button class="full" onclick="addSchool()">افزودن مدرسه</button></div><div class="panel" style="margin-top:10px"><b>افزودن کلاس</b>${selectField("مدرسه","classSchool",schoolNames())}${selectField("پایه","classGrade",grades)}${field("نام کلاس / بخش","classLabel","مثلاً الف یا ۱") }<button class="full" onclick="addClass()">افزودن کلاس</button><p class="smallnote">پایه‌های هفتم تا دوازدهم آماده‌اند و می‌توانید نام کلاس دلخواه را وارد کنید.</p></div><div class="section-title">فهرست مدارس و کلاس‌ها</div>${db.schools.map(s=>`<div class="panel" style="margin-bottom:9px"><b>${esc(s.name)}</b>${db.classes.filter(c=>c.school===s.name).map(c=>`<div class="item">${esc(c.name)} <span class="badge">${esc(c.grade)}</span></div>`).join("")||'<div class="muted">هنوز کلاسی ثبت نشده است.</div>'}</div>`).join("")||'<div class="empty">مدرسه‌ای ثبت نشده است.</div>'}`}
+ if(page==="schedule"){let daysHtml=days.slice(0,6).map(d=>{let times=dayPeriods(d);return `<div class="panel" style="margin-bottom:12px"><b>${d}</b><div class="smallnote">ساعت‌های اختصاصی ${d}</div>${[0,1,2,3].map(i=>{let x=db.schedule.find(x=>x.day===d&&x.period===i);return `<div class="item"><span class="badge">زنگ ${fa(i+1)} · ${times[i].start} تا ${times[i].end}</span><div style="margin-top:6px">${x?esc(x.school+" / "+x.cls):'<span class="muted">کلاسی تعیین نشده</span>'}</div><button class="secondary" style="margin-top:7px" onclick="editSlot('${d}',${i})">تنظیم این زنگ</button></div>`}).join("")}<div class="section-title" style="margin-top:12px">تنظیم ساعت‌های ${d}</div>${[0,1,2,3].map(i=>`<div class="row"><div><label>زنگ ${fa(i+1)} شروع</label><input id="ps_${days.indexOf(d)}_${i}" type="time" value="${times[i].start}"></div><div><label>پایان</label><input id="pe_${days.indexOf(d)}_${i}" type="time" value="${times[i].end}"></div></div>`).join("")}<button class="full" onclick="saveDayPeriods('${d}')">ذخیره ساعت‌های ${d}</button></div>`}).join("");v.innerHTML=h+`<div class="section-title">برنامه هفتگی · چهار زنگ</div><div class="smallnote">ساعت شروع و پایان هر چهار زنگ را برای هر روز جداگانه تنظیم کنید. جمعه تعطیل است.</div><div class="section-title">تخصیص کلاس و تنظیم ساعت روزانه</div>${daysHtml}<div class="smallnote">هر زنگ فقط به یک کلاس اختصاص داده می‌شود.</div>`}
+ if(page==="students"){v.innerHTML=h+`<div class="section-title">فهرست دانش‌آموزان بدون اطلاعات هویتی</div><div class="panel">${selectField("مدرسه","stSchool",schoolNames())}${classSelect("stClass",schoolNames()[0])}${field("تعداد دانش‌آموزان کلاس","stCount","مثلاً ۲۸","number")}<button class="full" onclick="saveStudentCount()">ذخیره تعداد</button><p class="smallnote">هیچ نام، نام خانوادگی یا شناسه‌ای ذخیره نمی‌شود. فهرست فقط به شکل ردیف‌های شماره‌دار و تعداد کل نگهداری می‌شود.</p></div><div class="section-title">تعداد ثبت‌شده کلاس‌ها</div>${db.students.map(s=>`<div class="panel item"><b>${esc(s.school)} · ${esc(s.cls)}</b><div class="muted">تعداد دانش‌آموزان: ${fa(s.count)}</div></div>`).join("")||'<div class="empty">هنوز تعدادی ثبت نشده است.</div>'}`}
+ if(page==="attendance"){v.innerHTML=h+`<div class="section-title">حضور و غیاب</div><div class="panel">${dateField("تاریخ شمسی","aDate")}${selectField("مدرسه","aSchool",schoolNames())}${classSelect("aClass",schoolNames()[0])}${field("تعداد کل","aTotal","مثلاً ۲۸","number")}<div class="row">${field("تعداد حاضر","aPresent","۰","number")}${field("تعداد غایب","aAbsent","۰","number")}</div>${field("توضیحات (اختیاری)","aNote","")}<button class="full" onclick="addAttendance()">ذخیره حضور و غیاب</button></div><div class="section-title">سوابق</div>${db.attendance.slice().reverse().map(x=>`<div class="panel item"><b>${esc(x.cls)}</b> · ${esc(x.date)}<div class="muted">کل ${fa(x.total)} · حاضر ${fa(x.present)} · غایب ${fa(x.absent)}</div></div>`).join("")||'<div class="empty">گزارشی ثبت نشده است.</div>'}`}
+ if(page==="grades"){v.innerHTML=h+`<div class="section-title">ثبت نمرات در طول ترم</div><div class="panel">${dateField("تاریخ شمسی","gDate")}${selectField("مدرسه","gSchool",schoolNames())}${classSelect("gClass",schoolNames()[0])}${selectField("نوع ارزیابی","gType",["مستمر","کتبی","شفاهی","فعالیت کلاسی","تکلیف","پایانی"])}${field("عنوان آزمون یا فعالیت","gTitle","مثلاً آزمون درس اول")}<div class="row">${field("شماره ردیف دانش‌آموز","gRow","مثلاً ۱","number")}${field("نمره","gScore","مثلاً ۱۸٫۵","number")}</div>${field("از چند نمره؟","gMax","۲۰","number")}<button class="full" onclick="addGrade()">ثبت نمره</button><p class="smallnote">ثبت نمره فقط با شماره ردیف انجام می‌شود؛ هیچ نام یا شناسه‌ای دریافت نمی‌کنیم.</p></div><div class="section-title">نمرات ثبت‌شده</div>${db.grades.slice().reverse().map(x=>`<div class="panel item"><b>${esc(x.cls)} · ردیف ${fa(x.row)}</b><div>${esc(x.title)} · ${esc(x.type)}</div><div class="muted">${esc(x.date)} | نمره ${fa(x.score)} از ${fa(x.max)}</div></div>`).join("")||'<div class="empty">هنوز نمره‌ای ثبت نشده است.</div>'}`}
+ if(page==="tasks"){v.innerHTML=h+`<div class="section-title">مدیریت تکالیف</div><div class="panel">${dateField("تاریخ ثبت","tDate")}${selectField("مدرسه","tSchool",schoolNames())}${classSelect("tClass",schoolNames()[0])}${field("عنوان تکلیف","tTitle","مثلاً تمرین صفحه ۳۵")}${field("توضیحات","tDesc","اختیاری")}${dateField("تاریخ تحویل","tDue")}<button class="full" onclick="addTask()">ذخیره تکلیف</button></div><div class="section-title">تکالیف ثبت‌شده</div>${db.tasks.slice().reverse().map(x=>`<div class="panel item"><b>${esc(x.cls)}</b> · ${esc(x.title)}<div class="muted">${esc(x.date)} · موعد تحویل: ${esc(x.due)}</div>${esc(x.desc)}</div>`).join("")||'<div class="empty">تکلیفی ثبت نشده است.</div>'}`}
+ if(page==="lesson"){v.innerHTML=h+`<div class="section-title">ثبت تدریس</div><div class="panel">${dateField("تاریخ شمسی","lDate")}${selectField("مدرسه","lSchool",schoolNames())}${classSelect("lClass",schoolNames()[0])}${field("موضوع تدریس","lTopic","مثلاً درس دوم")}${field("صفحه شروع","lStart","","number")}${field("صفحه پایان","lEnd","","number")}<button class="full" onclick="addLesson()">ذخیره جلسه</button></div><div class="section-title">سوابق تدریس</div>${db.lessons.slice().reverse().map(x=>`<div class="panel item"><b>${esc(x.cls)}</b> · ${esc(x.date)}<div class="muted">${esc(x.topic)} | صفحات ${fa(x.start)} تا ${fa(x.end)}</div></div>`).join("")||'<div class="empty">جلسه‌ای ثبت نشده است.</div>'}`}
+ if(page==="settings"){v.innerHTML=h+`<div class="section-title">پروفایل دبیر و تنظیمات</div><div class="panel">${field("نام دبیر","pTeacher","نام و نام خانوادگی")}${field("درس","pSubject","مثلاً زبان انگلیسی")}<button class="full" onclick="saveProfile()">ذخیره پروفایل</button><p class="smallnote">هر دبیر اطلاعات خود را فقط روی گوشی خودش نگهداری می‌کند. همگام‌سازی آنلاین در این نسخه فعال نیست.</p></div>`}
+ if(page==="backup"){v.innerHTML=h+`<div class="section-title">پشتیبان‌گیری و بازیابی</div><div class="panel"><p class="muted">اطلاعات شما به‌صورت خودکار روی این دستگاه نگهداری می‌شود. برای اطمینان کامل و انتقال به دستگاه دیگر، گاهی یک نسخه بیرون از مرورگر هم نگه دارید.</p><button class="full" onclick="shareBackup()">ارسال / ذخیرهٔ پشتیبان (تلگرام، ایتا، Drive و ...)</button><button class="secondary full" style="margin-top:8px" onclick="exportDB()">دریافت فایل پشتیبان JSON</button></div><div class="panel" style="margin-top:10px" id="storageStatus"><div class="muted">در حال بررسی...</div></div><div class="panel" style="margin-top:10px"><b>بازیابی از فایل</b><label style="margin-top:10px">انتخاب فایل پشتیبان برای بازیابی</label><input id="backupFile" type="file" accept=".json,application/json,text/plain"><button class="secondary full" onclick="importDB()">بازیابی اطلاعات</button><p class="smallnote">بازیابی، اطلاعات فعلی را با اطلاعات فایل پشتیبان جایگزین می‌کند. قبل از آن یک نسخهٔ خودکار از وضعیت فعلی ذخیره می‌شود.</p></div>`;fillBackupStatus()}
+}
+function addSchool(){let n=val("newSchool");if(!n)return toast("نام مدرسه را وارد کنید.");if(db.schools.some(x=>x.name===n))return toast("این مدرسه قبلاً ثبت شده است.");db.schools.push({name:n});save();show("schools")}
+function addClass(){let school=val("classSchool"),grade=val("classGrade"),label=val("classLabel");if(!school)return toast("ابتدا مدرسه را اضافه کنید.");let name=grade+(label?" "+label:"");if(db.classes.some(x=>x.school===school&&x.name===name))return toast("این کلاس قبلاً ثبت شده است.");db.classes.push({school,grade,name});save();show("schools")}
+function editSlot(day,period){
+ let v=document.getElementById("slotEditor");
+ if(!v){v=document.createElement("div");v.id="slotEditor";v.className="panel";v.style.margin="12px 0";document.getElementById("view").prepend(v)}
+ const existing=db.schedule.find(x=>x.day===day&&x.period===period);
+ const selectedSchool=existing?.school||schoolNames()[0]||"";
+ v.innerHTML=`<div class="row" style="align-items:center"><b>تخصیص ${day} · زنگ ${fa(period+1)}</b><button class="secondary" style="flex:0 0 auto" onclick="closeSlotEditor()">بستن</button></div>
+ <label style="margin-top:12px">انتخاب مدرسه</label><select id="slotSchool" onchange="refreshSlotClasses()">${schoolNames().map(s=>`<option value="${esc(s)}" ${s===selectedSchool?"selected":""}>${esc(s)}</option>`).join("")}</select>
+ <label>انتخاب کلاس</label><select id="slotClass"></select>
+ <button class="full" style="margin-top:8px" onclick="saveSlot('${day}',${period})">ذخیره تخصیص این زنگ</button>
+ <p class="smallnote">هر زنگ فقط به یک کلاس اختصاص داده می‌شود. برای تغییر، همین زنگ را دوباره تنظیم کنید.</p>`;
+ refreshSlotClasses(existing?.cls||"");
+ v.scrollIntoView({behavior:"smooth",block:"center"});
+}
+function refreshSlotClasses(selected=""){
+ const school=document.getElementById("slotSchool")?.value;
+ const el=document.getElementById("slotClass");if(!el)return;
+ const list=classNames(school);
+ el.innerHTML=list.length?list.map(c=>`<option value="${esc(c)}" ${c===selected?"selected":""}>${esc(c)}</option>`).join(""):`<option value="">برای این مدرسه هنوز کلاسی تعریف نشده است</option>`;
+}
+function saveSlot(day,period){
+ const school=val("slotSchool"),cls=val("slotClass");
+ if(!school)return toast("ابتدا مدرسه را انتخاب کنید.");
+ if(!cls||!classNames(school).includes(cls))return toast("ابتدا برای این مدرسه کلاس تعریف کنید.");
+ const old=db.schedule.findIndex(x=>x.day===day&&x.period===period);
+ const slot={day,period,school,cls};
+ if(old>=0)db.schedule[old]=slot;else db.schedule.push(slot);
+ save();show("schedule");toast("تخصیص زنگ ذخیره شد.");
+}
+function closeSlotEditor(){document.getElementById("slotEditor")?.remove()}
+function saveDayPeriods(day){let di=days.indexOf(day),next=[];for(let i=0;i<4;i++){let s=val(`ps_${di}_${i}`),e=val(`pe_${di}_${i}`);if(!s||!e||s>=e)return toast(`ساعت شروع و پایان زنگ ${fa(i+1)} ${day} را بررسی کنید.`);next.push({start:s,end:e});}db.periodTimes[day]=next;save();show("schedule");toast(`ساعت‌های ${day} ذخیره شد.`)}
+function saveStudentCount(){let school=val("stSchool"),cls=val("stClass"),count=+latin(val("stCount"));if(!school||!cls||!Number.isInteger(count)||count<0)return toast("مدرسه، کلاس و تعداد معتبر را وارد کنید.");let i=db.students.findIndex(x=>x.school===school&&x.cls===cls);let x={school,cls,count};if(i>=0)db.students[i]=x;else db.students.push(x);save();show("students")}
+function addAttendance(){let x={date:val("aDate"),school:val("aSchool"),cls:val("aClass"),total:+latin(val("aTotal")),present:+latin(val("aPresent")),absent:+latin(val("aAbsent")),note:val("aNote")};if(!x.date||!x.cls||x.total<0||x.present<0||x.absent<0||x.present+x.absent!==x.total)return toast("تاریخ و تعدادها را بررسی کنید؛ حاضر + غایب باید برابر کل باشد.");db.attendance.push(x);save();show("attendance")}
+function addGrade(){let x={date:val("gDate"),school:val("gSchool"),cls:val("gClass"),type:val("gType"),title:val("gTitle"),row:+latin(val("gRow")),score:+latin(val("gScore")),max:+latin(val("gMax"))};if(!x.date||!x.cls||!x.title||x.row<1||x.max<=0||x.score<0||x.score>x.max)return toast("اطلاعات نمره را بررسی کنید.");db.grades.push(x);save();show("grades")}
+function addTask(){let x={date:val("tDate"),school:val("tSchool"),cls:val("tClass"),title:val("tTitle"),desc:val("tDesc"),due:val("tDue")};if(!x.date||!x.cls||!x.title)return toast("تاریخ، کلاس و عنوان تکلیف الزامی است.");db.tasks.push(x);save();show("tasks")}
+function addLesson(){let x={date:val("lDate"),school:val("lSchool"),cls:val("lClass"),topic:val("lTopic"),start:val("lStart"),end:val("lEnd")};if(!x.date||!x.cls)return toast("تاریخ و کلاس را وارد کنید.");db.lessons.push(x);save();show("lesson")}
+function saveProfile(){db.profile.teacher=val("pTeacher");db.profile.subject=val("pSubject");document.getElementById("headerTeacher").textContent=(db.profile.teacher?db.profile.teacher+" · ":"")+(db.profile.subject||"مدیریت امور آموزشی");save();toast("پروفایل ذخیره شد.")}
+function exportDB(){let a=document.createElement("a");a.href=URL.createObjectURL(backupBlob());a.download=backupName();document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);setLastBackup();refreshHome();toast("فایل پشتیبان دریافت شد.")}
+function importDB(){let f=document.getElementById("backupFile")?.files?.[0];if(!f)return toast("ابتدا فایل را انتخاب کنید.");let r=new FileReader();r.onload=()=>{try{let j=JSON.parse(r.result),d=j.data||j;if(!confirm("اطلاعات فعلی جایگزین شود؟"))return;Store.snapshot("pre-"+Date.now(),db);db={...defaults,...d};ensureDayPeriods();save();show("home");toast("بازیابی انجام شد.")}catch(e){toast("فایل پشتیبان معتبر نیست.")}};r.readAsText(f)}
+function refreshHome(){refreshBanner();refreshInstall();document.getElementById("schoolCount").textContent=fa(db.schools.length);document.getElementById("classCount").textContent=fa(db.classes.length);document.getElementById("lessonCount").textContent=fa(db.lessons.length);document.getElementById("headerTeacher").textContent=(db.profile.teacher?db.profile.teacher+" · ":"")+(db.profile.subject||"مدیریت امور آموزشی");document.getElementById("todayLine").textContent="روزهای آموزشی: شنبه تا پنجشنبه · جمعه تعطیل · چهار زنگ در روز";let next=db.schedule.find(x=>x.day==="شنبه");document.getElementById("nextClass").textContent=next?`نمونه برنامه ثبت‌شده: ${next.day}، زنگ ${fa(next.period+1)} · ${next.cls}`:"برای نمایش برنامه روزانه، ابتدا برنامه هفتگی را تنظیم کنید."}
+
+// ===== نصب روی گوشی و ارسال برنامه به دیگران =====
+let deferredInstall=null;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;refreshInstall()});
+window.addEventListener("appinstalled",()=>{deferredInstall=null;refreshInstall();toast("برنامه نصب شد.")});
+function isStandalone(){return (window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true}
+function appUrl(){return location.origin+location.pathname.replace(/index\.html$/,"")}
+function refreshInstall(){
+ const el=document.getElementById("installBox");if(!el)return;
+ if(location.protocol==="file:"){el.classList.add("hidden");return}
+ const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+ let html="";
+ if(!isStandalone()){
+  if(deferredInstall)html+='<button class="full" onclick="installApp()">📲 نصب برنامه روی گوشی</button>';
+  else if(ios)html+='<div class="smallnote">برای نصب: دکمهٔ اشتراک‌گذاری Safari را بزنید و «Add to Home Screen» را انتخاب کنید.</div>';
+  else html+='<div class="smallnote">برای نصب: از منوی سه‌نقطهٔ Chrome گزینهٔ «Install app» یا «Add to Home screen» را بزنید.</div>';
+ }
+ html+='<button class="secondary full" style="margin-top:8px" onclick="shareApp()">🔗 ارسال برنامه برای دیگران</button><div class="smallnote">لینک برنامه فرستاده می‌شود؛ گیرنده آن را باز می‌کند و نصب می‌کند. اطلاعات شما همراه آن فرستاده نمی‌شود.</div>';
+ el.innerHTML=html;el.classList.remove("hidden");
+}
+async function installApp(){
+ if(!deferredInstall)return;
+ deferredInstall.prompt();
+ try{await deferredInstall.userChoice}catch(e){}
+ deferredInstall=null;refreshInstall();
+}
+async function shareApp(){
+ const url=appUrl();
+ try{if(navigator.share){await navigator.share({title:"معلم یار",text:"برنامهٔ معلم یار؛ لینک را باز کنید و روی گوشی نصب کنید:",url});return}}
+ catch(e){if(e&&e.name==="AbortError")return}
+ try{await navigator.clipboard.writeText(url);toast("لینک برنامه کپی شد.")}catch(e){prompt("لینک برنامه را کپی کنید:",url)}
+}
+function refreshBanner(){
+ const el=document.getElementById("backupBanner");if(!el)return;
+ const lb=lastBackup(),days=(Date.now()-lb)/864e5;
+ const stale=hasData()&&(lb===0||((db._savedAt||0)>lb&&days>=7));
+ if(!stale){el.classList.add("hidden");return}
+ el.classList.remove("hidden");
+ el.innerHTML=`<b style="font-size:13px">${lb?"بیش از ۷ روز از آخرین پشتیبان بیرونی گذشته است":"هنوز پشتیبان بیرونی نگرفته‌اید"}</b><div class="smallnote">اطلاعات روی دستگاه نگهداری می‌شود، اما یک نسخهٔ بیرونی در برابر گم‌شدن گوشی یا پاک‌شدن مرورگر محافظ شماست.</div><button class="full" style="margin-top:8px" onclick="shareBackup()">ارسال / ذخیرهٔ پشتیبان</button>`;
+}
+refreshHome();
+(async()=>{await FileSync.init();await reconcile();askPersist();refreshHome()})();
+// اگر برنامه در دو تب باز بود، هنگام بازگشت به تب، آخرین اطلاعات را از حافظه می‌خواند تا چیزی رونویسی نشود
+document.addEventListener("visibilitychange",()=>{
+ if(document.visibilityState!=="visible")return;
+ try{
+  const raw=lsGet("teacherDB13");if(!raw)return;
+  const d=JSON.parse(raw);
+  if((d._savedAt||0)>(db._savedAt||0)){db={...defaults,...d};ensureDayPeriods();show("home")}
+ }catch(e){}
+});
+</script>
+
+<script>
+if ('serviceWorker' in navigator) { window.addEventListener('load', () => { navigator.serviceWorker.register('./service-worker.js').catch(err => console.warn('Service worker registration failed:', err)); }); }
+</script>
+
+</body></html>
